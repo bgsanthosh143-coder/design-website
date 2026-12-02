@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help at 2 A.M. — Project Presentation (Team 18)</title>
+  <style>
+    :root {
+      --bg-page: #1E1714;
+      --bg-surface: #2A201B;
+      --bg-raised: #362A23;
+      --text-main: #F6EBDD;
+      --text-muted: #CDB9A5;
+      --accent-peach: #F2C6A0;
+      --accent-honey: #D9A066;
+      --accent-terracotta: #C9704F;
+      --accent-rose-clay: #B5655D;
+      --accent-umber: #7A4B34;
+      --accent-sage: #A9BFA0;
+      --sage-bg: rgba(169, 191, 160, 0.14);
+      --sage-border: rgba(169, 191, 160, 0.45);
+      --accent-sos: #E5483B;
+      --accent-sos-btn: #C93226;
+      --sos-bg: rgba(229, 72, 59, 0.14);
+      --sos-border: rgba(229, 72, 59, 0.55);
+      --border-subtle: rgba(242, 198, 160, 0.18);
+      --border-strong: rgba(242, 198, 160, 0.36);
+      --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-page: #FBF4EA;
+      --bg-surface: #FFFFFF;
+      --bg-raised: #F4E8D8;
+      --text-main: #2B1E17;
+      --text-muted: #5C473B;
+      --accent-honey: #9F642B;
+      --accent-terracotta: #A94D2E;
+      --accent-sage: #385930;
+      --sage-bg: #E7F0E3;
+      --sage-border: rgba(56, 89, 48, 0.38);
+      --accent-sos: #D63B2F;
+      --accent-sos-btn: #C22D21;
+      --sos-bg: #FDECEB;
+      --sos-border: rgba(214, 59, 47, 0.45);
+      --border-subtle: rgba(122, 75, 52, 0.16);
+      --border-strong: rgba(122, 75, 52, 0.34);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-peach);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-raised);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover { border-color: var(--accent-peach); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F2C6A0, #C9704F);
+      color: #1E1714;
+      border-color: transparent;
+    }
+
+    .btn-sos {
+      background: var(--accent-sos-btn);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .progress-track {
+      height: 4px;
+      background: var(--bg-raised);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-peach), var(--accent-terracotta));
+      transition: width 0.25s ease;
+    }
+
+    .stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 540px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: clamp(1.35rem, 3vw, 2.5rem);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .slide.is-active { display: flex; }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-peach);
+      margin-bottom: 0.35rem;
+    }
+
+    [data-theme="light"] .eyebrow { color: var(--accent-terracotta); }
+
+    h1, h2, h3 { margin: 0 0 0.5rem; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    p { margin: 0 0 0.75rem; }
+
+    .lead { color: var(--text-muted); font-size: 1.08rem; max-width: 68ch; }
+
+    .grid-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-3 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-4 { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .grid-5 { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+    .card {
+      background: var(--bg-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.05rem;
+    }
+
+    .card.sos { background: var(--sos-bg); border-color: var(--sos-border); }
+    .card.sage { background: var(--sage-bg); border-color: var(--sage-border); }
+
+    .swatch {
+      height: 56px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 0.55rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .slide-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .notes-drawer {
+      max-width: 1120px;
+      width: calc(100% - 2.5rem);
+      margin: 0 auto 1.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 0.95rem 1.2rem;
+      display: none;
+    }
+
+    .notes-drawer.is-open { display: block; }
+
+    .overview-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 10, 8, 0.88);
+      padding: 2rem;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .overview-grid.is-open { display: block; }
+
+    .overview-items {
+      max-width: 1120px;
+      margin: 1rem auto;
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .overview-btn {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 1rem;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .overview-btn.is-current { border-color: var(--accent-peach); border-width: 2px; }
+
+    ul.clean { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+
+    @media print {
+      .topbar, .progress-track, .notes-drawer, .overview-grid { display: none !important; }
+      body { background: #FFFFFF; color: #1E1714; }
+      .stage { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        box-shadow: none;
+        margin-bottom: 1rem;
+        border: 1px solid #CDB9A5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span aria-hidden="true">☾</span>
+      <span>Help at 2 A.M. — Deck</span>
+      <span id="slideCounter" style="color: var(--text-muted); font-weight: 600;">1 / 10</span>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" class="btn" type="button" aria-label="Previous slide">← Prev</button>
+      <button id="nextBtn" class="btn" type="button" aria-label="Next slide">Next →</button>
+      <button id="overviewBtn" class="btn" type="button">All Slides</button>
+      <button id="notesBtn" class="btn" type="button" aria-expanded="false">Speaker Notes</button>
+      <button id="themeBtn" class="btn" type="button">☀ Light</button>
+      <a class="btn btn-primary" href="index.html">Open Live Website</a>
+    </div>
+  </header>
+
+  <div class="progress-track" aria-hidden="true">
+    <div id="progressFill" class="progress-fill" style="width: 10%;"></div>
+  </div>
+
+  <main class="stage">
+    <!-- SLIDE 1 -->
+    <article class="slide is-active" data-notes="Welcome everyone. Today Team 18 presents Help at 2 A.M. — a calm, responsive single-file website for students, hostel residents, and young adults who don't know who to call when something goes wrong late at night.">
+      <div>
+        <div class="eyebrow">INT335 Design Thinking • Team 18</div>
+        <h1>Help at 2 A.M.</h1>
+        <p style="font-size: 1.45rem; font-weight: 800; color: var(--accent-peach); margin-bottom: 0.85rem;">You're not alone. Help is awake.</p>
+        <p class="lead">A calm, single-file late-night support website for students, hostel residents, and young adults — connecting stressed users to official help and steady first steps in 2–3 taps.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card sos">
+          <strong style="color: var(--accent-sos);">1. Immediate SOS</strong>
+          <p style="margin: 0.35rem 0 0; font-size: 0.95rem;">112, 108, and 101 tap-to-call cards always 1 tap away.</p>
+        </div>
+        <div class="card">
+          <strong style="color: var(--accent-peach);">2. Calm First Steps</strong>
+          <p style="margin: 0.35rem 0 0; font-size: 0.95rem;">8 plain-language guides telling you what to do in the next 2 minutes.</p>
+        </div>
+        <div class="card sage">
+          <strong style="color: var(--accent-sage);">3. Zero Friction</strong>
+          <p style="margin: 0.35rem 0 0; font-size: 0.95rem;">Single index.html file, no login wall, no personal data stored.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Use ← / → keys or buttons to navigate</span>
+        <span>Slide 1 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 2 -->
+    <article class="slide" data-notes="During Empathize, we looked at why late-night problems feel disproportionately overwhelming for students living away from family.">
+      <div>
+        <div class="eyebrow">Empathize • The Problem</div>
+        <h2>Why 2 A.M. feels harder than 2 P.M.</h2>
+        <p class="lead">At night, support offices are closed and panic lowers reading comprehension.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <strong style="color: var(--accent-terracotta);">Scattered Contacts</strong>
+          <p style="margin: 0.35rem 0 0;">Hostel guard numbers, clinic timings, and emergency lines sit buried across PDFs and WhatsApp groups.</p>
+        </div>
+        <div class="card">
+          <strong style="color: var(--accent-honey);">Cognitive Overload</strong>
+          <p style="margin: 0.35rem 0 0;">During fever, lockouts, or fear, tired eyes cannot parse dense menus or complex portals.</p>
+        </div>
+        <div class="card">
+          <strong style="color: var(--accent-rose-clay);">Unclear Urgency</strong>
+          <p style="margin: 0.35rem 0 0;">Users hesitate: "Is this a 112 emergency, a hostel caretaker issue, or do I just need someone to talk to?"</p>
+        </div>
+        <div class="card">
+          <strong style="color: var(--accent-peach);">Harsh Interfaces</strong>
+          <p style="margin: 0.35rem 0 0;">Glaring white pages or cold "hacker dark" UIs heighten anxiety instead of calming the user.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Goal: Right support within 2–3 taps</span>
+        <span>Slide 2 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 3 -->
+    <article class="slide" data-notes="Our target users are hostel/PG residents, students facing exam/emotional stress, and young adults living alone. Every design choice follows three core principles.">
+      <div>
+        <div class="eyebrow">Define &amp; Ideate</div>
+        <h2>Designed for real people under late-night stress</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--accent-peach);">Target Users</h3>
+          <ul class="clean">
+            <li><strong>Hostel &amp; PG residents:</strong> Sudden illness, lockouts, power cuts, or safety concerns.</li>
+            <li><strong>College students:</strong> 2 A.M. exam panic, missed deadlines, or overwhelm.</li>
+            <li><strong>Young adults living solo:</strong> Unsure which India helpline matches their situation.</li>
+            <li><strong>One-handed mobile users:</strong> Tired eyes in dim rooms needing big tap targets.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--accent-sage);">Three Design Pillars</h3>
+          <ul class="clean">
+            <li><strong>Warm, human tone:</strong> Kind, plain language — never clinical or corporate.</li>
+            <li><strong>Unmistakable SOS:</strong> High-contrast red 112/108/101 cards never buried.</li>
+            <li><strong>Honest guardrails:</strong> No fake responder dispatch, no fake AI, no data collection.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Help at 2 A.M. • INT335 Design Thinking</span>
+        <span>Slide 3 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 4 -->
+    <article class="slide" data-notes="We built a warm human palette using CSS variables: deep brown-ink backgrounds, skin-tone peach/terracotta accents, soft sage for calm support, signal red strictly for SOS, plus a cream light theme.">
+      <div>
+        <div class="eyebrow">Visual Language</div>
+        <h2>A human color palette — dark by default, light toggle ready</h2>
+        <p class="lead">All colors live in CSS variables and meet WCAG AA contrast without relying on color alone.</p>
+      </div>
+      <div class="grid-5">
+        <div class="card"><div class="swatch" style="background:#1E1714;color:#F6EBDD;">#1E1714</div><strong>Night Ink</strong><br><small>Primary dark bg</small></div>
+        <div class="card"><div class="swatch" style="background:#2A201B;color:#F6EBDD;">#2A201B</div><strong>Warm Card</strong><br><small>Surface cards</small></div>
+        <div class="card"><div class="swatch" style="background:#F2C6A0;color:#1E1714;">#F2C6A0</div><strong>Peach</strong><br><small>Warm accent</small></div>
+        <div class="card"><div class="swatch" style="background:#C9704F;color:#FFFFFF;">#C9704F</div><strong>Terracotta</strong><br><small>Primary CTA</small></div>
+        <div class="card"><div class="swatch" style="background:#A9BFA0;color:#1E1714;">#A9BFA0</div><strong>Soft Sage</strong><br><small>Talk &amp; study</small></div>
+        <div class="card"><div class="swatch" style="background:#E5483B;color:#FFFFFF;">#E5483B</div><strong>Signal Red</strong><br><small>SOS only</small></div>
+        <div class="card"><div class="swatch" style="background:#FBF4EA;color:#2B1E17;">#FBF4EA</div><strong>Light Cream</strong><br><small>Day theme bg</small></div>
+        <div class="card"><div class="swatch" style="background:#F6EBDD;color:#1E1714;">#F6EBDD</div><strong>Warm Cream</strong><br><small>Dark theme text</small></div>
+      </div>
+      <div class="slide-footer">
+        <span>Rounded sans-serif • 17px body • 48px+ tap targets</span>
+        <span>Slide 4 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 5 -->
+    <article class="slide" data-notes="Emergency numbers stay visible at all times: a sticky header Emergency 112 button plus top-priority tap-to-call cards for 112, 108, and 101.">
+      <div>
+        <div class="eyebrow">Core Feature 1 &amp; 2</div>
+        <h2>Sticky header &amp; top-priority Emergency strip</h2>
+        <p class="lead">Tapping any card opens the phone dialer immediately via <code>tel:</code> links.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card sos">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--accent-sos);">112</div>
+          <strong>National Emergency</strong>
+          <p style="margin: 0.4rem 0 0; font-size: 0.94rem;">Police, immediate danger, assault, or when unsure which service is needed.</p>
+        </div>
+        <div class="card sos">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--accent-sos);">108</div>
+          <strong>Ambulance &amp; Medical</strong>
+          <p style="margin: 0.4rem 0 0; font-size: 0.94rem;">Serious injury, chest pain, breathing trouble, fainting, or hospital transport.</p>
+        </div>
+        <div class="card sos">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--accent-sos);">101</div>
+          <strong>Fire &amp; Rescue</strong>
+          <p style="margin: 0.4rem 0 0; font-size: 0.94rem;">Smoke, fire, electrical sparks, gas leak, or anyone trapped inside.</p>
+        </div>
+      </div>
+      <div class="card sos">
+        <strong>Explicit Disclaimer:</strong> "This website does not dispatch responders. In a real emergency, call the official number directly."
+      </div>
+      <div class="slide-footer">
+        <span>Always 1 tap away from header, emergency strip, and footer</span>
+        <span>Slide 5 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 6 -->
+    <article class="slide" data-notes="Eight category cards cover every realistic late-night scenario. Each opens a keyboard-accessible modal with 3-4 first steps and relevant helplines.">
+      <div>
+        <div class="eyebrow">Core Feature 3</div>
+        <h2>8 Support categories &amp; guided action modals</h2>
+        <p class="lead">Each card opens a calm dialog with numbered "What to do first" steps and direct helpline links.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><strong>Healthcare</strong><br><small>Fever, injury + 108/112</small></div>
+        <div class="card sos"><strong>SOS Emergency</strong><br><small>Immediate danger + 112</small></div>
+        <div class="card sos"><strong>Police Assistance</strong><br><small>Unsafe + 112 / 1091</small></div>
+        <div class="card sos"><strong>Fire &amp; Rescue</strong><br><small>Evacuation + 101 / 112</small></div>
+        <div class="card sage"><strong>Someone to Talk To</strong><br><small>Breathing + 14416 Tele-MANAS</small></div>
+        <div class="card sage"><strong>Study &amp; Guidance</strong><br><small>15-min focus &amp; rest</small></div>
+        <div class="card"><strong>Everyday Assistance</strong><br><small>Lockouts, power &amp; warden</small></div>
+        <div class="card"><strong>Other</strong><br><small>General late-night triage</small></div>
+      </div>
+      <div class="slide-footer">
+        <span>Focus-trapped modal • Esc key close • Pre-fills guidance form</span>
+        <span>Slide 6 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 7 -->
+    <article class="slide" data-notes="The support request form and floating chat assistant are clearly labelled front-end demos with zero storage and emergency-first keyword safety.">
+      <div>
+        <div class="eyebrow">Core Feature 4 &amp; 5</div>
+        <h2>Concept guidance form &amp; demo chat assistant</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--accent-peach);">Support Request Form (Concept Demo)</h3>
+          <ul class="clean">
+            <li>Category dropdown, brief description, 3-level urgency selector, and consent checkbox.</li>
+            <li>Prominent warning: <em>"Do not enter sensitive personal or medical details."</em></li>
+            <li>Client-side only — displays relevant emergency numbers immediately with zero storage.</li>
+          </ul>
+        </div>
+        <div class="card sage">
+          <h3 style="color: var(--accent-sage);">Floating Chat Assistant</h3>
+          <ul class="clean">
+            <li>Clearly labelled: <strong>"Demo assistant — not a live AI"</strong>.</li>
+            <li>Quick chips: Feeling unwell, Feel unsafe, Fire, Need to talk, Study help.</li>
+            <li><strong>Emergency-first rule:</strong> Danger/fire/medical words always show 112/108/101 first.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Honest prototyping with zero dark patterns</span>
+        <span>Slide 7 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 8 -->
+    <article class="slide" data-notes="Built as a single self-contained index.html file with zero external dependencies, full keyboard accessibility, and strict safety boundaries.">
+      <div>
+        <div class="eyebrow">Engineering &amp; Accessibility</div>
+        <h2>Resilient single-file architecture</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="color: var(--accent-peach);">UX &amp; A11y</h3>
+          <ul class="clean">
+            <li>Mobile-first responsive grids</li>
+            <li>48px+ minimum tap targets</li>
+            <li>Skip link &amp; focus rings</li>
+            <li><code>prefers-reduced-motion</code></li>
+            <li><code>prefers-color-scheme</code></li>
+          </ul>
+        </div>
+        <div class="card sos">
+          <h3 style="color: var(--accent-sos);">Safety Rules</h3>
+          <ul class="clean">
+            <li>Never claims responder dispatch</li>
+            <li>No fake login or data storage</li>
+            <li>Demo chat labelled clearly</li>
+            <li>112 always 1 tap away</li>
+          </ul>
+        </div>
+        <div class="card sage">
+          <h3 style="color: var(--accent-sage);">Zero Dependencies</h3>
+          <ul class="clean">
+            <li>100% inline HTML, CSS, JS</li>
+            <li>No external images or CDNs</li>
+            <li>Inline SVG icons &amp; moon motif</li>
+            <li>Easy CSS variable palette</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Loads instantly even on weak hostel Wi-Fi</span>
+        <span>Slide 8 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 9 -->
+    <article class="slide" data-notes="The user journey takes a panicked student through three calm steps in under 15 seconds.">
+      <div>
+        <div class="eyebrow">User Journey</div>
+        <h2>How it works: 3 simple steps at 2 A.M.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <strong style="color: var(--accent-peach);">Step 1 • Spot what fits</strong>
+          <p style="margin: 0.4rem 0 0;">Tap 112 / 108 / 101 at the top, or pick 1 of the 8 everyday categories.</p>
+        </div>
+        <div class="card">
+          <strong style="color: var(--accent-honey);">Step 2 • Read calm first steps</strong>
+          <p style="margin: 0.4rem 0 0;">Follow 3–4 short, plain actions for the next two minutes.</p>
+        </div>
+        <div class="card sage">
+          <strong style="color: var(--accent-sage);">Step 3 • Connect directly</strong>
+          <p style="margin: 0.4rem 0 0;">Tap to dial official helplines or reach your hostel guard / warden.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card sos"><strong>Before:</strong> Scattered PDFs, group chats, guessing India helpline numbers while anxious.</div>
+        <div class="card sage"><strong>After:</strong> Calm guidance and official <code>tel:</code> dialing within 2–3 taps.</div>
+      </div>
+      <div class="slide-footer">
+        <span>Also includes an accessible FAQ accordion on the page</span>
+        <span>Slide 9 of 10</span>
+      </div>
+    </article>
+
+    <!-- SLIDE 10 -->
+    <article class="slide" data-notes="Thank you! Let's open index.html for a quick live walkthrough and take questions.">
+      <div>
+        <div class="eyebrow">Conclusion &amp; Q&amp;A</div>
+        <h2>Delivering calm clarity when nights feel longest</h2>
+        <p class="lead">Built by <strong>INT335 Design Thinking, Team 18</strong>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--accent-peach);">What We Built</h3>
+          <ul class="clean">
+            <li>Complete single-file <code>index.html</code> website</li>
+            <li>Dark night default + light toggle + WCAG AA contrast</li>
+            <li>8 category modals, concept form, FAQ, and demo assistant</li>
+          </ul>
+        </div>
+        <div class="card sage">
+          <h3 style="color: var(--accent-sage);">Next Extensions</h3>
+          <ul class="clean">
+            <li>Campus directory preset for hostel wardens &amp; medical rooms</li>
+            <li>Multilingual support (Hindi &amp; regional languages)</li>
+            <li>Offline PWA caching for zero-signal emergencies</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;">
+        <span style="font-weight: 800; font-size: 1.15rem;">Thank you! Any questions?</span>
+        <a class="btn btn-primary" href="index.html">Launch Live Prototype (index.html) →</a>
+      </div>
+      <div class="slide-footer">
+        <span>Repository: github.com/bgsanthosh143-coder/design-website</span>
+        <span>Slide 10 of 10</span>
+      </div>
+    </article>
+  </main>
+
+  <aside id="notesDrawer" class="notes-drawer" aria-live="polite">
+    <strong style="color: var(--accent-peach);">Speaker Notes:</strong>
+    <span id="notesText"></span>
+  </aside>
+
+  <div id="overviewModal" class="overview-grid" role="dialog" aria-modal="true" aria-label="All slides overview">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+      <h2>All Slides</h2>
+      <button id="closeOverviewBtn" class="btn" type="button">Close</button>
+    </div>
+    <div id="overviewItems" class="overview-items"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("slideCounter");
+      const progressFill = document.getElementById("progressFill");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const notesBtn = document.getElementById("notesBtn");
+      const notesDrawer = document.getElementById("notesDrawer");
+      const notesText = document.getElementById("notesText");
+      const themeBtn = document.getElementById("themeBtn");
+      const overviewBtn = document.getElementById("overviewBtn");
+      const overviewModal = document.getElementById("overviewModal");
+      const closeOverviewBtn = document.getElementById("closeOverviewBtn");
+      const overviewItems = document.getElementById("overviewItems");
+
+      let current = 0;
+
+      function renderSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (s, i) {
+          s.classList.toggle("is-active", i === current);
+        });
+        counter.textContent = (current + 1) + " / " + slides.length;
+        progressFill.style.width = (((current + 1) / slides.length) * 100) + "%";
+        notesText.textContent = slides[current].getAttribute("data-notes") || "";
+      }
+
+      prevBtn.addEventListener("click", function () { renderSlide(current - 1); });
+      nextBtn.addEventListener("click", function () { renderSlide(current + 1); });
+
+      notesBtn.addEventListener("click", function () {
+        const open = !notesDrawer.classList.contains("is-open");
+        notesDrawer.classList.toggle("is-open", open);
+        notesBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      themeBtn.addEventListener("click", function () {
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        document.documentElement.setAttribute("data-theme", isLight ? "dark" : "light");
+        themeBtn.textContent = isLight ? "☀ Light" : "☾ Night";
+      });
+
+      overviewBtn.addEventListener("click", function () {
+        overviewItems.innerHTML = slides.map(function (s, i) {
+          const title = (s.querySelector("h1, h2") || {}).textContent || ("Slide " + (i + 1));
+          return '<button type="button" class="overview-btn' + (i === current ? ' is-current' : '') +
+            '" data-slide="' + i + '"><small style="color:var(--accent-peach);">Slide ' + (i + 1) +
+            '</small><div style="font-weight:700;margin-top:0.25rem;">' + title + '</div></button>';
+        }).join("");
+        overviewModal.classList.add("is-open");
+      });
+
+      overviewItems.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-slide]");
+        if (btn) {
+          renderSlide(Number(btn.getAttribute("data-slide")));
+          overviewModal.classList.remove("is-open");
+        }
+      });
+
+      closeOverviewBtn.addEventListener("click", function () {
+        overviewModal.classList.remove("is-open");
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          renderSlide(current + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          renderSlide(current - 1);
+        } else if (e.key === "Escape") {
+          overviewModal.classList.remove("is-open");
+        }
+      });
+
+      renderSlide(0);
+    })();
+  </script>
+</body>
+</html>
